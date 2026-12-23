@@ -1,0 +1,9 @@
+out/
+checks/
+.deps/
+*.jks
+*.p12
+*.apk
+
+__pycache__/
+*.pyc

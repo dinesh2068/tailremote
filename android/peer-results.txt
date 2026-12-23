@@ -1,0 +1,5 @@
+PASS local HTTP auth and display discovery
+PASS changing H.264 frames
+PASS Opus tone decoded
+PASS video-ready and ordered click down/up
+PASS HTTP session cleanup

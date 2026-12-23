@@ -1,0 +1,6 @@
+aiortc==1.14.0
+aioice==0.10.2
+pyOpenSSL==25.3.0
+cryptography==46.0.7
+av==16.1.0
+Pillow>=11.3,<13

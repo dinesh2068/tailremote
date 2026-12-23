@@ -1,0 +1,58 @@
+PASS 1  Upstream input compatibility: button down [0.0, 0.0, 0.0]
+PASS 2  Upstream input compatibility: button up [0.0, 0.0, 0.0]
+PASS 3  Upstream input compatibility: button down [1.0, 1.0, 0.0]
+PASS 4  Upstream input compatibility: button up [1.0, 1.0, 0.0]
+PASS 5  Upstream input compatibility: button down [0.5, 0.25, 2.0]
+PASS 6  Upstream input compatibility: button up [0.5, 0.25, 2.0]
+PASS 7  Upstream input compatibility: button down [-0.1, 1.2, 1.0]
+PASS 8  Upstream input compatibility: button up [-0.1, 1.2, 1.0]
+PASS 9  Upstream input compatibility: Enter down
+PASS 10  Upstream input compatibility: Enter up
+PASS 11  Upstream input compatibility: Backspace down
+PASS 12  Upstream input compatibility: Backspace up
+PASS 13  Upstream input compatibility: Escape down
+PASS 14  Upstream input compatibility: Escape up
+PASS 15  Upstream input compatibility: Tab down
+PASS 16  Upstream input compatibility: Tab up
+PASS 17  Upstream input compatibility: ArrowLeft down
+PASS 18  Upstream input compatibility: ArrowLeft up
+PASS 19  Upstream input compatibility: KeyA down
+PASS 20  Upstream input compatibility: KeyA up
+PASS 21  Upstream input compatibility: text a
+PASS 22  Upstream input compatibility: text 0123
+PASS 23  Upstream input compatibility: text Hello world
+PASS 24  Upstream input compatibility: text தமிழ்
+PASS 25  Upstream input compatibility: text 🙂
+PASS 26  Upstream input compatibility: pixel wheel
+PASS 27  Upstream input compatibility: pointer movement
+PASS 28  Default Tailscale HTTPS
+PASS 29  Explicit LAN port
+PASS 30  IPv6
+PASS 31  Hostname normalization
+PASS 32  Rejected invalid address []
+PASS 33  Rejected invalid address [file:///tmp]
+PASS 34  Rejected invalid address [http://user:password@pc]
+PASS 35  Rejected invalid address [pc?token=x]
+PASS 36  Rejected invalid address [pc#fragment]
+PASS 37  Rejected invalid address [host/other]
+PASS 38  Rejected invalid address [pc:0]
+PASS 39  Rejected invalid address [pc:65536]
+PASS 40  Rejected invalid address [pc:]
+PASS 41  Rejected invalid address [pc:abc]
+PASS 42  Rejected invalid address [bad host]
+PASS 43  Rejected invalid address [https://pc\@evil]
+PASS 44  Move recent host to front
+PASS 45  Cap recent devices
+PASS 46  Decode host QR image
+PASS 47  HTTP 401 /api/status
+PASS 48  Auth cookie and status GET
+PASS 49  HTTP 401 /api/offer
+PASS 50  Offer numeric display ID
+PASS 51  Full quality audio offer
+PASS 52  Saver offer with string ID
+PASS 53  Session teardown DELETE
+PASS 54  HTTP 302 /redirect
+PASS 55  HTTP 503 /offline
+PASS 56  Non-JSON rejected
+PASS 57  Response size limit
+Total 57 passed. JVM, loopback HTTP and upstream JS vectors only.
