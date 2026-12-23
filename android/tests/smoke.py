@@ -1,7 +1,4 @@
-import subprocess as sp,time,os,sys,xml.etree.ElementTree as ET,re
-from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from threading import Thread
-import json
+import subprocess as sp,time,xml.etree.ElementTree as ET,re
 pkg="org.grimmoir.tailremote"
 def adb(*args,timeout=150):
     return sp.check_output(['adb',*map(str,args)],timeout=timeout)
@@ -30,7 +27,8 @@ def capture():
     try:
         open('lastscreen.png','wb').write(adb('exec-out','screencap','-p'))
         open('androidlog.txt','wb').write(adb('logcat','-d','-t','400'))
-    except Exception:pass
+    except Exception as exc: print('Could not save diagnostics',exc)
+    print(adb('logcat','-d','-b','crash','-t','60').decode(errors='replace'))
 atexit.register(capture)
 print(adb('install','-r','out/TailRemote-1.0.0-alpha01.apk',timeout=300))
 for k in ['window_animation_scale','transition_animation_scale','animator_duration_scale']:shell('settings','put','global',k,0)
@@ -58,8 +56,10 @@ while time.monotonic()<deadline:
     image=Image.open(BytesIO(adb('exec-out','screencap','-p'))).convert('RGB')
     x,y=image.width//2,image.height//2
     r,g,b=image.getpixel((x,y))
-    if r>170 and g<80:seen.add("red")
-    if g>170 and r<80:seen.add("green")
+    if r>170 and g<80 and 'red' not in seen:
+        image.save('red.png');seen.add('red')
+    if g>170 and r<80 and 'green' not in seen:
+        image.save('green.png');seen.add('green')
     if len(seen)==2 and 'ready' in peer.events:break
     time.sleep(.22)
 assert len(seen)==2 and 'ready' in peer.events,(seen,peer.events)
